@@ -1,29 +1,29 @@
 # Bolso & B3 (React Native + Expo)
 
-Aplicativo Android de controle de gastos, cartões, ações e FIIs. Projeto mantido separadamente do app nativo FinControl existente neste repositório.
+Esta pasta contém o fluxo de build do Bolso & B3, aplicativo independente do FinControl nativo já existente neste repositório.
 
-## Código-fonte
+## Passo necessário: adicionar o código-fonte
 
-O pacote `mobile/bolso-b3-source.tar.xz` contém o código completo desta versão (arquivos TypeScript/JavaScript, testes e configurações Expo). Para extrair no Linux/macOS:
+**O ZIP original ainda não foi enviado para o GitHub**. O conector permite editar arquivos de texto, mas não anexar diretamente o ZIP binário que foi criado nesta conversa.
 
-```bash
-mkdir -p bolso-b3
-tar -xJf mobile/bolso-b3-source.tar.xz -C bolso-b3
-cd bolso-b3
-npm install
-npm test
-```
+1. Baixe o arquivo `bolso-b3-android-v1.zip` na conversa do ChatGPT.
+2. Abra https://github.com/IgorNogueiraSEB/FinControl/upload/main/mobile/bolso-b3
+3. Arraste o ZIP para a página, mantendo **exatamente** o nome `bolso-b3-android-v1.zip`.
+4. Clique em **Commit changes**.
 
-## Gerar e baixar o APK pelo GitHub
+O commit do ZIP iniciará automaticamente o GitHub Actions **Bolso B3 | Gerar APK Android**.
 
-1. Abra a aba **Actions** deste repositório.
-2. Escolha **Bolso B3 | Gerar APK Android**.
-3. Clique em **Run workflow** e selecione `main` (ou aguarde a execução automática quando o código for atualizado).
-4. Ao concluir com sucesso, abra a execução e baixe o artefato **Bolso-B3-APK**.
-5. Extraia o ZIP baixado e instale o arquivo `.apk` no celular Android, permitindo instalação por esta fonte quando solicitado.
+## Como instalar
 
-O APK é compilado em **release**, inclui o código JavaScript e funciona sem o servidor Expo Go. Para teste pessoal, é assinado com a chave de debug gerada pelo template Android do Expo. **Não é assinatura de produção**: versões geradas com chaves diferentes poderão exigir reinstalação; faça backup dos dados antes de reinstalar.
+1. Abra https://github.com/IgorNogueiraSEB/FinControl/actions/workflows/bolso-b3-apk.yml
+2. Escolha uma execução com marca verde (concluída com sucesso).
+3. Em **Artifacts**, baixe **Bolso-B3-APK**.
+4. Extraia o ZIP do artifact e instale `Bolso-B3.apk` no Android.
 
-**Privacidade:** não inclua informações financeiras pessoais nem tokens API nos commits. O app salva dados localmente e o token da brapi é configurado no próprio aparelho.
+O build usa Node 22, JDK 17, Expo prebuild e Gradle assembleRelease; baixa as dependências durante o workflow. A compilação ainda não foi validada num dispositivo real e pode precisar de ajustes após o primeiro envio do ZIP.
 
-Compilação CI dependente dos serviços do GitHub, Android SDK e registries npm. O sucesso não está garantido até a conclusão do workflow.
+## Privacidade
+
+Não publique tokens da brapi, dados de contas ou backups pessoais no repositório (ele é público). O app registra os dados no próprio aparelho, portanto faça backup antes de limpar dados ou reinstalar.
+
+A versão Android nativa FinControl, na raiz do repositório, possui um fluxo independente `android.yml`.
