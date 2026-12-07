@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'mobile/bolso-b3/**'
+      - 'mobile/bolso-b3/bolso-b3-android-v1.zip'
       - '.github/workflows/bolso-b3-apk.yml'
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 60
     defaults:
       run:
-        working-directory: mobile/bolso-b3/build
+        working-directory: mobile/bolso-b3/build-root/bolso-b3-android
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,15 +28,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Preparar arquivos do projeto
+      - name: Verificar e extrair o projeto
         working-directory: .
-        shell: bash
         run: |
-          mkdir -p mobile/bolso-b3/build
-          cat mobile/bolso-b3/source-parts/*.b64 | base64 --decode > /tmp/bolso-b3-source.tar.xz
-          echo "1b2cd62dc4fc7e3a3aeb1c1ee9db470c195799798fea843b11a28fec3da66c15  /tmp/bolso-b3-source.tar.xz" | sha256sum --check
-          tar -xJf /tmp/bolso-b3-source.tar.xz -C mobile/bolso-b3/build
+          if [ ! -f mobile/bolso-b3/bolso-b3-android-v1.zip ]; then
+            echo "::error::Falta mobile/bolso-b3/bolso-b3-android-v1.zip. Faça upload do ZIP original na pasta mobile/bolso-b3 no GitHub."
+            exit 1
+          fi
+          mkdir -p mobile/bolso-b3/build-root
+          unzip -q mobile/bolso-b3/bolso-b3-android-v1.zip -d mobile/bolso-b3/build-root
+          test -f mobile/bolso-b3/build-root/bolso-b3-android/package.json
       - name: Instalar dependências
         run: |
           npm install --no-audit --no-fund
@@ -61,5 +62,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Bolso-B3-APK
-          path: mobile/bolso-b3/build/dist/Bolso-B3.apk
+          path: mobile/bolso-b3/build-root/bolso-b3-android/dist/Bolso-B3.apk
           retention-days: 30
