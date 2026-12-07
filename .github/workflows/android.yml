@@ -17,10 +17,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Instalar SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Verificar Android SDK instalado
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls -d "$ANDROID_HOME/platforms/android-35" "$ANDROID_HOME/build-tools/35.0.0" || sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Compilar APK
         run: gradle --no-daemon assembleDebug
       - name: Preparar APK
